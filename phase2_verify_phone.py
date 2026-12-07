@@ -9,7 +9,7 @@ load_dotenv()
 TOKEN = os.getenv("BOXAPI_TOKEN")
 INPUT = "salons_search_results_v9_final.csv"
 OUTPUT = "salons_verified_final.csv"
-MAX_ROWS = 20  # 👈 برای تست روی ۱۰ رکورد
+MAX_ROWS = 5  # 👈 برای تست روی ۱۰ رکورد
 
 if not TOKEN:
     raise SystemExit("❌ BOXAPI_TOKEN در .env نیست.")
