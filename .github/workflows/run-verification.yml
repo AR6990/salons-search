@@ -1,0 +1,35 @@
+name: Run Salon Phone Verification
+
+on:
+  workflow_dispatch: # این گزینه به شما اجازه می‌دهد اجرا را دستی از تب Actions شروع کنید
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360 # حداکثر زمان اجرا برای runnerهای GitHub ۶ ساعت است[reference:1]
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11' # یا هر نسخه‌ای که نیاز دارید
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run verification script
+        env:
+          BOXAPI_TOKEN: ${{ secrets.BOXAPI_TOKEN }} # انتقال امن توکن به اسکریپت
+        run: python phase2_verify_phone.py
+
+      - name: Upload result file
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-salons-result
+          path: salons_verified_final.csv # مسیر فایل خروجی اسکریپت
+          retention-days: 7 # مدت نگهداری فایل خروجی (اختیاری)
